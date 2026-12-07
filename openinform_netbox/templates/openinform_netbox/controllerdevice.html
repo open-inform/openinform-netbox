@@ -1,0 +1,98 @@
+{% extends 'generic/object.html' %}
+{% load helpers %}
+
+{% block content %}
+<div class="row">
+  <div class="col col-md-6">
+    <div class="card">
+      <h2 class="card-header">Controller device</h2>
+      <table class="table table-hover attr-table">
+        <tr>
+          <th scope="row">Name</th>
+          <td>{{ object.display_name }}</td>
+        </tr>
+        <tr>
+          <th scope="row">Controller</th>
+          <td><a href="{{ object.controller.get_absolute_url }}">{{ object.controller }}</a></td>
+        </tr>
+        <tr>
+          <th scope="row">Controller device ID</th>
+          <td>{{ object.controller_device_id }}</td>
+        </tr>
+        <tr>
+          <th scope="row">MAC address</th>
+          <td>{{ object.formatted_mac }}</td>
+        </tr>
+        <tr>
+          <th scope="row">Model</th>
+          <td>{{ object.model_display|placeholder }}</td>
+        </tr>
+        <tr>
+          <th scope="row">Reported model</th>
+          <td>{{ object.model|placeholder }}</td>
+        </tr>
+        <tr>
+          <th scope="row">Firmware</th>
+          <td>{{ object.firmware_version|placeholder }}</td>
+        </tr>
+        <tr>
+          <th scope="row">IP address</th>
+          <td>{{ object.ip_address|placeholder }}</td>
+        </tr>
+        <tr>
+          <th scope="row">State</th>
+          <td>{{ object.state }}</td>
+        </tr>
+        <tr>
+          <th scope="row">Adopted</th>
+          <td>{{ object.adopted_at|placeholder }}</td>
+        </tr>
+        <tr>
+          <th scope="row">Last inform</th>
+          <td>{{ object.last_inform_at|placeholder }}</td>
+        </tr>
+        <tr>
+          <th scope="row">Last synchronized</th>
+          <td>{{ object.last_seen_at }}</td>
+        </tr>
+      </table>
+    </div>
+    {% include 'inc/panels/custom_fields.html' %}
+  </div>
+  <div class="col col-md-6">
+    <div class="card">
+      <h2 class="card-header">NetBox mapping</h2>
+      <table class="table table-hover attr-table">
+        <tr>
+          <th scope="row">Custom field value</th>
+          <td><code>{{ object.openinform_id }}</code></td>
+        </tr>
+        <tr>
+          <th scope="row">NetBox device</th>
+          <td>
+            {% if object.netbox_device %}
+              <a href="{{ object.netbox_device.get_absolute_url }}">{{ object.netbox_device }}</a>
+            {% else %}
+              Not linked
+            {% endif %}
+          </td>
+        </tr>
+        {% if object.match_error %}
+          <tr>
+            <th scope="row">Mapping error</th>
+            <td>{{ object.match_error }}</td>
+          </tr>
+        {% endif %}
+      </table>
+    </div>
+    <div class="card">
+      <div class="card-body">
+        This snapshot is read-only. Synchronization never changes the linked NetBox device.
+        The custom field name <code>openinform_id</code> matches the controller's
+        NetBox integration.
+      </div>
+    </div>
+    {% include 'inc/panels/tags.html' %}
+  </div>
+</div>
+{% endblock content %}

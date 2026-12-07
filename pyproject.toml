@@ -1,0 +1,54 @@
+[project.entry-points."netbox.plugins"]
+openinform_netbox = "openinform_netbox"
+
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openinform-netbox"
+version = "0.1.0"
+description = "Read-only OpenInform controller inventory in NetBox"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "AGPL-3.0-only"
+license-files = ["LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md"]
+authors = [
+  {name = "SipMX LLC"},
+]
+dependencies = [
+  "requests>=2.32.3,<3",
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Framework :: Django",
+  "Intended Audience :: System Administrators",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+]
+
+[project.urls]
+Homepage = "https://github.com/open-inform/openinform-netbox"
+Repository = "https://github.com/open-inform/openinform-netbox"
+Issues = "https://github.com/open-inform/openinform-netbox/issues"
+
+[project.optional-dependencies]
+dev = [
+  "build>=1.2.2,<2",
+  "ruff>=0.11.0,<1",
+]
+
+[tool.setuptools.packages.find]
+include = ["openinform_netbox*"]
+
+[tool.setuptools.package-data]
+openinform_netbox = ["templates/openinform_netbox/*.html"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

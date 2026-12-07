@@ -1,0 +1,38 @@
+name: Bug report
+description: Report incorrect OpenInform NetBox Plugin behavior.
+title: "[Bug]: "
+labels: [bug, needs-triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Never include controller tokens, NetBox tokens, passwords, production
+        data, or private network identifiers. Use a private security advisory
+        for vulnerabilities.
+  - type: textarea
+    id: observed
+    attributes:
+      label: What happened?
+      description: Describe the observed behavior and what you expected instead.
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Plugin and NetBox versions
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+      description: Include sanitized API response shapes or a minimal test where useful.
+    validations:
+      required: true
+  - type: checkboxes
+    id: sanitized
+    attributes:
+      label: Information check
+      options:
+        - label: I removed credentials and private information from this report.
+          required: true

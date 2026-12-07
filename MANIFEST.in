@@ -1,0 +1,10 @@
+include CODE_OF_CONDUCT.md
+include COMPATIBILITY.md
+include CONTRIBUTING.md
+include DCO
+include GOVERNANCE.md
+include LICENSE
+include NOTICE
+include SECURITY.md
+include THIRD_PARTY_NOTICES.md
+recursive-include docs *.md

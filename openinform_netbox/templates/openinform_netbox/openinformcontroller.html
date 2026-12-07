@@ -1,0 +1,94 @@
+{% extends 'generic/object.html' %}
+{% load helpers %}
+{% load render_table from django_tables2 %}
+
+{% block content %}
+<div class="row">
+  <div class="col col-md-6">
+    <div class="card">
+      <h2 class="card-header">Controller</h2>
+      <table class="table table-hover attr-table">
+        <tr>
+          <th scope="row">Name</th>
+          <td>{{ object.name }}</td>
+        </tr>
+        <tr>
+          <th scope="row">Base URL</th>
+          <td>{{ object.base_url }}</td>
+        </tr>
+        <tr>
+          <th scope="row">Enabled</th>
+          <td>{% checkmark object.enabled %}</td>
+        </tr>
+        <tr>
+          <th scope="row">TLS certificate verification</th>
+          <td>{% checkmark object.verify_tls %}</td>
+        </tr>
+        <tr>
+          <th scope="row">Request timeout</th>
+          <td>{{ object.request_timeout }} seconds</td>
+        </tr>
+      </table>
+    </div>
+    {% include 'inc/panels/custom_fields.html' %}
+  </div>
+  <div class="col col-md-6">
+    <div class="card">
+      <h2 class="card-header">Synchronization</h2>
+      <table class="table table-hover attr-table">
+        <tr>
+          <th scope="row">Status</th>
+          <td>{% badge object.get_last_sync_status_display bg_color=object.get_last_sync_status_color %}</td>
+        </tr>
+        <tr>
+          <th scope="row">Last attempt</th>
+          <td>{{ object.last_sync_at|placeholder }}</td>
+        </tr>
+        <tr>
+          <th scope="row">Devices</th>
+          <td>{{ object.last_device_count }}</td>
+        </tr>
+        <tr>
+          <th scope="row">Database provider</th>
+          <td>{{ object.last_database_provider|placeholder }}</td>
+        </tr>
+        <tr>
+          <th scope="row">Database connected</th>
+          <td>
+            {% if object.last_database_connected is not None %}
+              {% checkmark object.last_database_connected %}
+            {% else %}
+              Unknown
+            {% endif %}
+          </td>
+        </tr>
+        {% if object.last_sync_error %}
+          <tr>
+            <th scope="row">Last error</th>
+            <td>{{ object.last_sync_error }}</td>
+          </tr>
+        {% endif %}
+      </table>
+      {% if perms.openinform_netbox.change_openinformcontroller %}
+        <div class="card-footer">
+          <form method="post" action="{% url 'plugins:openinform_netbox:openinformcontroller_sync' object.pk %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-primary">Synchronize now</button>
+          </form>
+        </div>
+      {% endif %}
+    </div>
+    {% include 'inc/panels/tags.html' %}
+  </div>
+</div>
+<div class="row">
+  <div class="col col-md-12">
+    <div class="card">
+      <h2 class="card-header">Inventory snapshot</h2>
+      <div class="table-responsive">
+        {% render_table devices_table %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock content %}
