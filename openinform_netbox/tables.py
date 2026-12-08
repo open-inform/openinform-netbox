@@ -43,6 +43,7 @@ class ControllerDeviceTable(NetBoxTable):
     netbox_device = tables.Column(linkify=True)
     last_seen_at = tables.DateTimeColumn()
     last_inform_at = tables.DateTimeColumn()
+    actions = None
 
     class Meta(NetBoxTable.Meta):
         model = ControllerDevice
